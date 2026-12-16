@@ -7,10 +7,26 @@ public class Microbe {
     private boolean alive;
 
     public Microbe(String name, String species, int energy, double size) {
-        this.name = (name == null || name.isBlank()) ? "microbe" : name;
-        this.species = (species == null || species.isBlank()) ? "unknown" : species;
-        this.energy = (energy >= 0 && energy <= 100) ? energy : 50;
-        this.size = (size >= 0.5 && size <= 10.0) ? size : 1.0;
+        if (name == null || name.isBlank()) {
+            this.name = "microbe";
+        } else {
+            this.name = name;
+        }
+        if (species == null || species.isBlank()) {
+            this.species = "unknown";
+        } else {
+            this.species = species;
+        }
+        if (energy >= 0 && energy <= 100) {
+            this.energy = energy;
+        } else {
+            this.energy = 50;
+        }
+        if (size >= 0.5 && size <= 10.0) {
+            this.size = size;
+        } else {
+            this.size = 1.0;
+        }
         this.generation = 1;
         this.alive = true;
     }
@@ -19,12 +35,29 @@ public class Microbe {
         this(name, species, 50, 1.0);
     }
 
-    public String getName() { return name; }
-    public String getSpecies() { return species; }
-    public int getEnergy() { return energy; }
-    public double getSize() { return size; }
-    public int getGeneration() { return generation; }
-    public boolean isAlive() { return alive; }
+    public String getName() {
+        return name;
+    }
+
+    public String getSpecies() {
+        return species;
+    }
+
+    public int getEnergy() {
+        return energy;
+    }
+
+    public double getSize() {
+        return size;
+    }
+
+    public int getGeneration() {
+        return generation;
+    }
+
+    public boolean isAlive() {
+        return alive;
+    }
 
     public boolean setName(String name) {
         if (name == null || name.isBlank()) {
@@ -77,17 +110,21 @@ public class Microbe {
         if (!canDivide()) {
             return null;
         }
-        this.energy = this.energy / 2;
-        int nextGen = this.generation + 1;
-        Microbe daughter = new Microbe(this.name + "-g" + nextGen, this.species, this.energy, this.size);
-        daughter.generation = nextGen;
-        return daughter;
+        energy = energy / 2;
+        int gen = generation + 1;
+        Microbe child = new Microbe(name + "-g" + gen, species, energy, size);
+        child.generation = gen;
+        return child;
     }
 
     @Override
     public String toString() {
-        String status = alive ? "alive" : "dead";
-        return String.format("%s | %s | gen %d | energy %d | size %.1f | %s",
-                name, species, generation, energy, size, status);
+        String status;
+        if (alive) {
+            status = "alive";
+        } else {
+            status = "dead";
+        }
+        return name + " | " + species + " | gen " + generation + " | energy " + energy + " | size " + size + " | " + status;
     }
 }
